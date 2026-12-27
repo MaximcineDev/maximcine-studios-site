@@ -141,3 +141,31 @@ header{
 @media (prefers-reduced-motion: reduce){
   .season-badge .flake{ animation:none; }
 }
+
+
+/* --- Christmas Santa hat on the studio brand mark --- */
+.brand{
+  position:relative;
+}
+.brand::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:17px;
+  top:-10px;
+  width:25px;
+  height:23px;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M8 42 C14 20 30 5 49 4 C47 19 51 31 59 39 C43 37 24 39 8 42Z' fill='%23d92332' stroke='%23a91424' stroke-width='2'/%3E%3Cpath d='M8 41 C23 34 43 33 59 39 L61 47 C43 42 24 44 6 50Z' fill='%23fff' stroke='%23d9e3ef' stroke-width='2'/%3E%3Ccircle cx='49' cy='5' r='7' fill='%23fff' stroke='%23d9e3ef' stroke-width='2'/%3E%3C/svg%3E");
+  transform:rotate(12deg);
+}
+@media (prefers-reduced-motion: no-preference){
+  .brand::after{ animation: santa-hat-wiggle 4s ease-in-out infinite; }
+  @keyframes santa-hat-wiggle{
+    0%,100%{ transform:rotate(12deg); }
+    50%{ transform:rotate(16deg) translateY(-1px); }
+  }
+}
