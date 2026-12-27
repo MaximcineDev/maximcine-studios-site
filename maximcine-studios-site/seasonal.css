@@ -1,0 +1,143 @@
+/* ============================================================
+   Maximcine Studios — seasonal theme system
+   ------------------------------------------------------------
+   Base palette = winter. The script sets
+   <html data-season="winter|spring|summer|autumn|newyear">
+   and the overrides below do the rest. Loaded after each page's
+   inline styles; equal-specificity rules win by cascade order.
+   ============================================================ */
+:root{
+  --bg: #04070f;
+  --bg-soft: #070d1c;
+  --panel: #0a1122;
+  --panel-2: #0e1730;
+  --line: rgba(190,220,255,0.12);
+  --line-soft: rgba(190,220,255,0.06);
+  --text: #eef4ff;
+  --text-dim: #93a3c8;
+  --accent: #7fd8ff;
+  --accent-2: #8f7bff;
+  --chrome: #e8f2ff;
+}
+
+/* --- ambient glow (aurora) per season --- */
+body::before{
+  background: radial-gradient(circle at center, rgba(127,216,255,0.16), rgba(143,123,255,0.12) 45%, transparent 70%);
+}
+html[data-season="spring"] body::before{
+  background: radial-gradient(circle at center, rgba(124,224,176,0.15), rgba(247,158,196,0.11) 45%, transparent 70%);
+}
+html[data-season="summer"] body::before{
+  background: radial-gradient(circle at center, rgba(255,212,121,0.13), rgba(255,157,92,0.10) 45%, transparent 70%);
+}
+html[data-season="autumn"] body::before{
+  background: radial-gradient(circle at center, rgba(240,162,74,0.14), rgba(217,100,66,0.10) 45%, transparent 70%);
+}
+html[data-season="newyear"] body::before{
+  background: radial-gradient(circle at center, rgba(240,180,41,0.14), rgba(127,216,255,0.12) 45%, transparent 70%);
+}
+
+/* --- frost vignette: winter & new year only --- */
+body::after{
+  content:'';
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: none;
+}
+html[data-season="winter"] body::after,
+html[data-season="newyear"] body::after{
+  background:
+    linear-gradient(180deg, rgba(190,225,255,0.10), transparent 130px),
+    linear-gradient(0deg, rgba(190,225,255,0.07), transparent 110px);
+}
+
+/* --- seasonal palettes --- */
+html[data-season="spring"]{
+  --bg: #040a0c;
+  --bg-soft: #071210;
+  --panel: #081512;
+  --panel-2: #0b1c17;
+  --line: rgba(190,255,225,0.11);
+  --line-soft: rgba(190,255,225,0.05);
+  --text: #f0fff8;
+  --text-dim: #8fb4a6;
+  --accent: #7ce0b0;
+  --accent-2: #f79ec4;
+  --chrome: #ecfff5;
+}
+html[data-season="summer"]{
+  --bg: #07070c;
+  --bg-soft: #0b0a12;
+  --panel: #100e18;
+  --panel-2: #151226;
+  --line: rgba(255,230,180,0.11);
+  --line-soft: rgba(255,230,180,0.05);
+  --text: #fff8ec;
+  --text-dim: #b3a994;
+  --accent: #ffd479;
+  --accent-2: #ff9d5c;
+  --chrome: #fff6e6;
+}
+html[data-season="autumn"]{
+  --bg: #080709;
+  --bg-soft: #0e0c0a;
+  --panel: #141110;
+  --panel-2: #1a1512;
+  --line: rgba(255,205,150,0.11);
+  --line-soft: rgba(255,205,150,0.05);
+  --text: #fff2e4;
+  --text-dim: #b59a85;
+  --accent: #f0a24a;
+  --accent-2: #d96442;
+  --chrome: #ffeeda;
+}
+html[data-season="newyear"]{
+  --accent: #ffd166;
+  --accent-2: #7fd8ff;
+}
+
+/* --- header --- */
+header{
+  background: rgba(5,9,18,0.72);
+  border-bottom-color: rgba(160,210,255,0.16);
+}
+
+/* --- fx canvas --- */
+#season-fx{
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* --- seasonal badge (colors adapt via var(--accent)) --- */
+.season-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color: var(--accent);
+  border:1px solid var(--line);
+  background: rgba(255,255,255,0.04);
+  border-radius:999px;
+  padding:6px 12px;
+  white-space:nowrap;
+}
+.season-badge .flake{
+  display:inline-block;
+  animation: seasonsways 6s ease-in-out infinite;
+}
+@keyframes seasonsways{
+  0%,100%{ transform: rotate(0deg); }
+  25%{ transform: rotate(12deg); }
+  75%{ transform: rotate(-12deg); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .season-badge .flake{ animation:none; }
+}
