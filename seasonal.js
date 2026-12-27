@@ -16,6 +16,7 @@
   var month = now.getMonth();              /* 0 = Jan ... 11 = Dec */
   var jan1 = new Date(now.getFullYear(), 0, 1);
   var jan3 = new Date(now.getFullYear(), 0, 3);
+  var nextNewYear = new Date(now.getFullYear() + 1, 0, 1);
 
   var season;
   var countdownDays = null;
@@ -30,16 +31,16 @@
     season = (month === 11 || month <= 1) ? 'winter'
            : (month <= 4) ? 'spring'
            : (month <= 7) ? 'summer' : 'autumn';
-    if(month === 11){ /* December: count down to Jan 1 */
-      countdownDays = Math.max(1, Math.ceil((jan1 - now) / 86400000));
+    if(month === 11){ /* December: count down to the next local New Year */
+      countdownDays = Math.ceil((nextNewYear - now) / 86400000);
     }
   }
 
   document.documentElement.setAttribute('data-season', season);
 
   var badgeText = LABEL[season];
-  if(season === 'winter' && countdownDays){
-    badgeText = 'Winter \u00B7 ' + countdownDays + 'd to New Year';
+  if(season === 'winter' && countdownDays !== null){
+    badgeText = 'New Year in ' + countdownDays + 'd';
   }
 
   /* --- badge in header nav --- */
@@ -54,6 +55,25 @@
   }
   var lbl = document.querySelector('.season-badge .season-label');
   if(lbl){ lbl.textContent = badgeText; }
+
+  /* Live local-time countdown: days, hours, minutes and seconds. */
+  if(season === 'winter' && month === 11 && lbl){
+    var countdownTarget = nextNewYear.getTime();
+    function updateNewYearCountdown(){
+      var remaining = Math.max(0, countdownTarget - Date.now());
+      var days = Math.floor(remaining / 86400000);
+      var hours = Math.floor((remaining % 86400000) / 3600000);
+      var minutes = Math.floor((remaining % 3600000) / 60000);
+      var seconds = Math.floor((remaining % 60000) / 1000);
+      lbl.textContent = 'New Year in ' + days + 'd ' +
+        String(hours).padStart(2, '0') + 'h ' +
+        String(minutes).padStart(2, '0') + 'm ' +
+        String(seconds).padStart(2, '0') + 's';
+      if(remaining === 0){ lbl.textContent = 'Happy New Year!'; }
+    }
+    updateNewYearCountdown();
+    window.setInterval(updateNewYearCountdown, 1000);
+  }
 
   /* --- particles --- */
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
