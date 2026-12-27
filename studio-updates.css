@@ -70,3 +70,26 @@
 @media(max-width:860px){ .compact-nav{display:block;} }
 
 .legal-copy code { overflow-wrap: anywhere; }
+
+/* Site-wide finishing touches */
+:root { color-scheme: dark; }
+html { scroll-padding-top: 92px; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+::selection { color: #050710; background: #65d5ff; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #65d5ff; outline-offset: 4px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.mobile-menu { overscroll-behavior: contain; }
+.mobile-menu a { min-height: 52px; }
+.launch-art img, .hero-art img { background: #0c0f20; }
+.btn, .btn-gold { min-height: 46px; justify-content: center; }
+.release-panel, .feature-card, .stat-panel { box-shadow: 0 14px 40px rgba(0,0,0,.12); }
+@media (max-width: 560px) {
+  .hero { padding: 54px 0 64px; }
+  .launch h1 { font-size: clamp(2.25rem, 11vw, 3.25rem); }
+  .cta-row { align-items: stretch; }
+  .cta-row .btn { width: 100%; }
+  .hud { padding: 18px 20px; gap: 14px; }
+  .foot-row { align-items: flex-start; }
+  .foot-links { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
