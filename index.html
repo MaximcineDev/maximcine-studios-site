@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maximcine Studios — Fortress Frenzy Coming Soon &amp; Nebula Strike</title>
-<meta name="description" content="Discover Fortress Frenzy, our upcoming castle battle game, and play Nebula Strike: Galactic Assault, out now on Google Play.">
+<meta name="description" content="Meet Maximcine Studios, an independent game studio creating mobile worlds. Play Nebula Strike: Galactic Assault on Google Play and discover Fortress Frenzy, coming soon.">
+<meta name="theme-color" content="#050710">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maximcine Studios">
+<meta property="og:title" content="Maximcine Studios — Games built to take you somewhere">
+<meta property="og:description" content="Play Nebula Strike: Galactic Assault and follow the development of Fortress Frenzy.">
+<meta property="og:url" content="https://maximcinestudios.site/">
+<meta property="og:image" content="https://maximcinestudios.site/fortress-frenzy-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="company_logo.png">
 <link rel="apple-touch-icon" href="company_logo.png">
 <link rel="canonical" href="https://maximcinestudios.site/">
@@ -331,7 +339,7 @@
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
-<canvas id="stars"></canvas>
+<canvas id="stars" aria-hidden="true"></canvas>
 
 <header>
   <div class="wrap nav">
@@ -348,7 +356,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false">
       <span></span>
       <span></span>
       <span></span>
@@ -357,7 +365,7 @@
 </header>
 
 <!-- Mobile Menu -->
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="nebula-strike.html">Nebula Strike</a></li>
@@ -380,7 +388,7 @@
       <div class="cta-row"><a class="btn btn-gold" href="fortress-frenzy.html">Discover Fortress Frenzy <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#nebula-strike">Play our first release</a></div>
       <p class="release-note">In development. Release date to be announced.</p>
     </div>
-    <figure class="launch-art"><a href="fortress-frenzy.html" aria-label="Explore Fortress Frenzy, coming soon"><img src="fortress-frenzy-hero.jpg" width="900" height="600" alt="Fortress Frenzy title above colourful knights preparing to storm a fantasy castle" fetchpriority="high"></a><figcaption>FORTRESS FRENZY · COMING SOON TO ANDROID</figcaption></figure>
+    <figure class="launch-art"><a href="fortress-frenzy.html" aria-label="Explore Fortress Frenzy, coming soon"><img src="fortress-frenzy-hero.jpg" width="900" height="600" alt="Fortress Frenzy fantasy castle battle artwork" fetchpriority="high" decoding="async"></a><figcaption>FORTRESS FRENZY · COMING SOON TO ANDROID</figcaption></figure>
   </div>
 </section>
 
@@ -412,7 +420,7 @@
       </div>
 
       <div class="hero-art">
-        <img src="splash-hero.jpg" alt="Nebula Strike: Galactic Assault — starship flying through a nebula toward an enemy fleet" loading="eager">
+        <img src="splash-hero.jpg" width="900" height="1100" alt="Nebula Strike: Galactic Assault — starship flying through a nebula toward an enemy fleet" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -434,65 +442,56 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Mobile Menu Toggle
+  // Accessible mobile navigation
   const menuToggle = document.querySelector('.menu-toggle');
   const mobileMenu = document.getElementById('mobileMenu');
-
+  function closeMenu() {
+    menuToggle.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    document.body.style.overflow = '';
+  }
   menuToggle.addEventListener('click', () => {
-    menuToggle.classList.toggle('active');
-    mobileMenu.classList.toggle('active');
-    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', !isExpanded);
-    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    const shouldOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
+    menuToggle.classList.toggle('active', shouldOpen);
+    mobileMenu.classList.toggle('active', shouldOpen);
+    menuToggle.setAttribute('aria-expanded', String(shouldOpen));
+    menuToggle.setAttribute('aria-label', shouldOpen ? 'Close navigation menu' : 'Open navigation menu');
+    document.body.style.overflow = shouldOpen ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobileMenu.classList.contains('active')) { closeMenu(); menuToggle.focus(); }
   });
 
-  // Close menu when clicking a link
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      menuToggle.classList.remove('active');
-      mobileMenu.classList.remove('active');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    });
-  });
-
-  // Starfield animation
+  // Lightweight starfield: render once for reduced-motion users and pause hidden tabs.
   const canvas = document.getElementById('stars');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let w, h, stars = [];
-  function resize(){
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-    stars = Array.from({length: Math.floor((w*h)/6000)}, () => ({
-      x: Math.random()*w,
-      y: Math.random()*h,
-      r: Math.random()*1.4 + 0.3,
-      speed: Math.random()*0.18 + 0.03,
-      alpha: Math.random()*0.6 + 0.25
-    }));
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    ctx.fillStyle = '#06070f';
-    ctx.fillRect(0,0,w,h);
-    for(const s of stars){
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
-      ctx.fillStyle = `rgba(241,242,251,${s.alpha})`;
-      ctx.fill();
-      if(!reduceMotion){
-        s.y += s.speed;
-        if(s.y > h) s.y = 0;
+  if (ctx) {
+    let w = 0, h = 0, stars = [], frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const star of stars) {
+        ctx.beginPath(); ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(241,242,251,' + star.alpha + ')'; ctx.fill();
+        if (!reduceMotion) { star.y += star.speed; if (star.y > h) star.y = 0; }
       }
+      if (!reduceMotion && !document.hidden) frame = requestAnimationFrame(draw);
     }
-    requestAnimationFrame(draw);
+    function resize() {
+      w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight;
+      const count = Math.min(220, Math.floor((w * h) / 9000));
+      stars = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + 0.25, speed: Math.random() * 0.16 + 0.025, alpha: Math.random() * 0.55 + 0.2 }));
+      draw();
+    }
+    function stopAnimation() { if (frame) cancelAnimationFrame(frame); frame = 0; }
+    function startAnimation() { if (!reduceMotion && !document.hidden && !frame) frame = requestAnimationFrame(draw); }
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopAnimation(); else startAnimation(); });
+    resize(); startAnimation();
   }
-  draw();
 </script>
 
 </body>
